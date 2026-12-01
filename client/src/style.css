@@ -15,3 +15,8 @@ body {
 .address-select {
   max-width: 20rem;
 }
+
+.discount-input {
+  min-width: 18rem;
+  max-width: 24rem;
+}
