@@ -10,8 +10,8 @@ React/Vite client and Express API for the Milestone 3 database application. The 
 
 ## Set up SQL Server
 
-1. Open `Database.sql` in SQL Server Management Studio (SSMS) and execute it. It creates `LocalDeliveryMarketplace_Team_00` and defines the Milestone 2 objects. If you use a different team database name, update the database name in this script before running it.
-2. In `seed_data.sql`, replace the placeholder `LocalDeliveryMarketplace_Team_XX` in its `USE` statement with the database name created in step 1. Execute the seed script once after the tables are created. The seed script requires empty tables; to reseed, use its documented reset steps first.
+1. Open `Database.sql` in SQL Server Management Studio (SSMS) and execute it. It creates `LocalDeliveryMarketplace_Team_10` and defines the Milestone 2 objects. If you use a different team database name, update it consistently in all three SQL scripts and `server/.env`.
+2. `seed_data.sql` already targets `LocalDeliveryMarketplace_Team_10`. Execute it once after the tables are created. The seed script requires empty tables; to reseed, use its documented reset steps first.
 3. Execute `team_helpers.sql` once after the seed script. If you used a different database name, update its `USE` statement first.
 4. Ensure the SQL Server instance accepts connections from the Node.js server and that the selected login has access to the created database. For LocalDB, the application can use Windows Authentication as described below.
 
@@ -30,7 +30,7 @@ CLIENT_ORIGIN=http://localhost:5173
 SQL_AUTH=sql
 SQL_SERVER=localhost
 SQL_PORT=1433
-SQL_DATABASE=LocalDeliveryMarketplace_Team_00
+SQL_DATABASE=LocalDeliveryMarketplace_Team_10
 SQL_USER=your_sql_login
 SQL_PASSWORD=your_sql_password
 SQL_ENCRYPT=false
@@ -47,7 +47,7 @@ SQL_ENCRYPT=false
 SQL_TRUST_SERVER_CERTIFICATE=true
 ```
 
-Windows authentication uses the Windows account running the API and requires ODBC Driver 17 for SQL Server. Change `SQL_DATABASE` to the exact database name you created. The supplied `Database.sql` and `team_helpers.sql` currently target `LocalDeliveryMarketplace_Team_00`; if you run those scripts, set the value accordingly. Keep `server/.env` private; it is excluded from Git. Set a stable, long random `SESSION_SECRET` before deployment. Production mode requires this value and uses secure session cookies.
+Windows authentication uses the Windows account running the API and requires ODBC Driver 17 for SQL Server. Set `SQL_DATABASE` to the exact database name you created; the supplied SQL scripts target `LocalDeliveryMarketplace_Team_10`. Keep `server/.env` private; it is excluded from Git. Set a stable, long random `SESSION_SECRET` before deployment. Production mode requires this value and uses secure session cookies.
 
 Install dependencies and start the API and client in separate terminals:
 
@@ -85,3 +85,12 @@ Those checks do not substitute for running the workflows against a configured, s
 - `server/` — Express routes, session authorization, SQL Server connection/configuration, and parameterized database execution helpers.
 - `Database.sql`, `seed_data.sql` — supplied Milestone 2 schema and seed data; application setup does not alter these files.
 - `team_helpers.sql` — date-filtered zone delivery performance helper for the platform report.
+
+## For any databases error on 3000
+
+LocalDB can be stopped when idle and starts on demand. If the error happens again, start LocalDB first, then restart the API:
+
+sqllocaldb start MSSQLLocalDB
+npm run dev:server
+
+Wait for “Marketplace API listening…” before opening the site. If it still fails, check the API terminal for the underlying SQL connection error; the browser message is generic.

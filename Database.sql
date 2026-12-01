@@ -1,7 +1,7 @@
 -- 4.1.a create database
 CREATE DATABASE LocalDeliveryMarketplace_Team_10;
 GO
-USE LocalDeliveryMarketplace_Team_00;
+USE LocalDeliveryMarketplace_Team_10;
 GO
 
 -- 4.1.b createAllTables
