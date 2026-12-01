@@ -6,6 +6,7 @@
     "dev:client": "npm --workspace client run dev",
     "dev:server": "npm --workspace server run dev",
     "build": "npm --workspace client run build",
+    "test": "npm --workspace server test",
     "start": "npm --workspace server start"
   }
 }
