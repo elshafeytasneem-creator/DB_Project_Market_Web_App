@@ -3,3 +3,15 @@ body {
   min-height: 100vh;
   background: #f8f9fa;
 }
+
+.quantity-input {
+  max-width: 5rem;
+}
+
+.checkout-total {
+  max-width: 22rem;
+}
+
+.address-select {
+  max-width: 20rem;
+}

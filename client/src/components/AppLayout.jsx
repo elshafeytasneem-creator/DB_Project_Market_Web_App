@@ -4,7 +4,7 @@ import { useAuth } from '../auth/AuthContext.jsx';
 
 const navigation = {
   customer: [
-    ['Home', ''], ['Browse', 'browse'], ['Cart', 'cart'], ['Orders', 'orders'], ['Addresses', 'addresses'],
+    ['Home', ''], ['Browse', 'browse'], ['Favorites', 'favorites'], ['Cart', 'cart'], ['Orders', 'orders'], ['Addresses', 'addresses'], ['Cards', 'cards'],
   ],
   partner: [
     ['Home', ''], ['My Business', 'business'], ['Products', 'products'], ['Performance', 'performance'],

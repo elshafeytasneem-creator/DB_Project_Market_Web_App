@@ -15,6 +15,12 @@ const roleNames = {
   admin: 'Admin',
 };
 
+function toSqlDate(value) {
+  if (!value) return null;
+  const date = new Date(`${value}T00:00:00.000Z`);
+  return Number.isNaN(date.getTime()) ? value : date;
+}
+
 export async function validateLogin(role, username, password) {
   const functionName = loginFunctions[role];
   if (!functionName) return null;
@@ -106,7 +112,7 @@ export function registrationParameters(role, body) {
     { name: 'password', type: sql.VarChar(30), value: body.password },
     { name: 'email', type: sql.VarChar(100), value: body.email },
     { name: 'phone', type: sql.Char(11), value: body.phone || null },
-    { name: 'dob', type: sql.Date, value: body.dob || null },
+    { name: 'dob', type: sql.Date, value: toSqlDate(body.dob) },
   ];
 
   if (role !== 'rider') return common;
