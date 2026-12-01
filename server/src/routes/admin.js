@@ -60,9 +60,12 @@ router.get('/dashboard', async (_request, response) => {
   }
 });
 
-router.get('/businesses/pending', async (_request, response) => {
+router.get('/businesses/pending', async (request, response) => {
   try {
-    const result = await executeQuery('SELECT * FROM dbo.PendingBusinessApprovals ORDER BY business_name;');
+    const result = await executeQuery(
+      'SELECT p.* FROM dbo.PendingBusinessApprovals p WHERE dbo.h_AdminCanManageBusiness(@adminId, p.business_id) = 1 ORDER BY p.business_name;',
+      [id('adminId', request.auth.userId)],
+    );
     response.json({ businesses: result.recordset });
   } catch (error) {
     console.error('Pending approvals lookup failed:', error.message);
@@ -98,10 +101,13 @@ router.post('/businesses/:businessId/reject', async (request, response) => {
   }
 });
 
-router.get('/businesses', async (_request, response) => {
+router.get('/businesses', async (request, response) => {
   try {
     const [businesses, suspended] = await Promise.all([
-      executeQuery('SELECT * FROM dbo.allBusinessProfiles ORDER BY business_name;'),
+      executeQuery(
+        'SELECT b.*, dbo.h_AdminCanManageBusiness(@adminId, b.business_id) AS can_manage FROM dbo.allBusinessProfiles b ORDER BY b.business_name;',
+        [id('adminId', request.auth.userId)],
+      ),
       executeQuery('SELECT business_id, suspension_reason FROM dbo.h_SuspendedBusinesses;'),
     ]);
     const suspensionReasons = new Map(suspended.recordset.map((row) => [row.business_id, row.suspension_reason]));
@@ -147,7 +153,10 @@ router.post('/businesses/:businessId/reinstate', requireSuperAdmin, async (reque
 router.get('/customers', async (request, response) => {
   try {
     const [customers, blacklists, vouchers] = await Promise.all([
-      executeQuery('SELECT * FROM dbo.h_CustomerList ORDER BY customer_name;'),
+      executeQuery(
+        'SELECT c.*, dbo.h_AdminCanManageCustomer(@adminId, c.customer_id) AS can_manage FROM dbo.h_CustomerList c ORDER BY c.customer_name;',
+        [id('adminId', request.auth.userId)],
+      ),
       executeQuery('SELECT * FROM dbo.h_BlacklistedCustomers ORDER BY customer_name;'),
       executeQuery('SELECT * FROM dbo.ActiveVouchers ORDER BY expiry_date, promo_code;'),
     ]);
@@ -326,11 +335,11 @@ router.get('/insights/zone-comparison', async (request, response) => {
   try {
     const result = await executeQuery(
       'SELECT b.zone_id, b.zone_name, b.business_count, d.delivery_count, d.avg_tracking_time, z.number_of_orders, z.avg_order_total, z.platform_commission '
-      + 'FROM dbo.BusinessesPerZone b LEFT JOIN dbo.ZoneDeliveryPerformance d ON d.zone_id = b.zone_id '
+      + 'FROM dbo.BusinessesPerZone b LEFT JOIN dbo.Team_ZoneDeliveryPerformanceForPeriod(@fromDate, @toDate) d ON d.zone_id = b.zone_id '
       + 'OUTER APPLY dbo.ZoneOrderReport(b.zone_id, @fromDate, @toDate) z ORDER BY b.zone_name;',
       [{ name: 'fromDate', type: sql.Date, value: asSqlDate(fromDate) }, { name: 'toDate', type: sql.Date, value: asSqlDate(toDate) }],
     );
-    response.json({ zones: result.recordset, deliverySpeedPeriod: 'all-time' });
+    response.json({ zones: result.recordset, deliverySpeedPeriod: { fromDate, toDate } });
   } catch (error) {
     console.error('Zone comparison failed:', error.message);
     response.status(503).json({ message: 'Zone comparison is temporarily unavailable.' });

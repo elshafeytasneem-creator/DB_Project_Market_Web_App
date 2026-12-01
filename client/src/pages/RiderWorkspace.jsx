@@ -81,7 +81,7 @@ function DeliveriesPage({ data, busy, act }) {
       <div className="small text-secondary mb-3">Order #{delivery.order_id} · {delivery.zone_name}</div>
       <dl className="row small"><dt className="col-sm-4">Customer</dt><dd className="col-sm-8">{delivery.customer_name}</dd><dt className="col-sm-4">Delivery address</dt><dd className="col-sm-8">{delivery.address_description}</dd><dt className="col-sm-4">Assigned</dt><dd className="col-sm-8">{dateText(delivery.assigned_at)}</dd></dl>
       {delivery.status === 'Assigned' && <button className="btn btn-primary" disabled={busy} onClick={() => act(() => apiRequest(`/api/rider/deliveries/${delivery.delivery_id}/pickup`, { method: 'POST' }))}>Mark Picked Up</button>}
-      {delivery.status === 'Picked Up' && <button className="btn btn-success" disabled={busy} onClick={() => act(() => apiRequest(`/api/rider/deliveries/${delivery.delivery_id}/delivered`, { method: 'POST' }))}>Mark Delivered</button>}
+      {delivery.status === 'Picked Up' && <button className="btn btn-success" disabled={busy} onClick={() => { if (window.confirm(`Mark the delivery for order #${delivery.order_id} as Delivered? This completes the delivery.`)) act(() => apiRequest(`/api/rider/deliveries/${delivery.delivery_id}/delivered`, { method: 'POST' })); }}>Mark Delivered</button>}
     </div></article></div>)}{data.deliveries?.length === 0 && <div className="col-12"><div className="alert alert-light border">No active deliveries assigned to you right now.</div></div>}</div>
   </>;
 }

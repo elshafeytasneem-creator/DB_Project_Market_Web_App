@@ -66,6 +66,7 @@ export default function CustomerWorkspace({ section }) {
     setBusy(true);
     setError('');
     setNotice('');
+    setNotice('');
     try {
       const result = await operation();
       setPreview(null);
@@ -239,6 +240,7 @@ function CardsPage({ data, busy, act }) {
     <SectionHeading title="Payment cards" description="Save a card for checkout. Saved card numbers are only displayed by their last four digits." />
     <div className="card card-body mb-4"><form onSubmit={async (event) => {
       event.preventDefault();
+      if (!window.confirm(`Save the payment card ending in ${form.cardNumber.slice(-4)} for future checkout?`)) return;
       const result = await act(() => apiRequest('/api/customer/cards', { method: 'POST', body: JSON.stringify(form) }));
       if (result?.success) setForm({ cardNumber: '', cardHolderName: '', expirationDate: '' });
     }}><div className="row g-3">
@@ -307,7 +309,14 @@ function OrdersPage({ data, busy, act, cancelOrder, reorderAddress, setReorderAd
 
 function FeedbackForm({ busy, kind, value, onChange, onSubmit }) {
   const rider = kind === 'rider-rating';
-  return <form className="border-top pt-2" onSubmit={(event) => { event.preventDefault(); onSubmit(rider ? { rating: Number(value.rating) } : { headline: value.headline, description: value.description, rating: Number(value.rating) }); }}>
+  return <form className="border-top pt-2" onSubmit={(event) => {
+    event.preventDefault();
+    const message = rider
+      ? 'Submit this rider rating? A submitted rating cannot be changed.'
+      : 'Submit this feedback? Feedback for this order part cannot be changed.';
+    if (!window.confirm(message)) return;
+    onSubmit(rider ? { rating: Number(value.rating) } : { headline: value.headline, description: value.description, rating: Number(value.rating) });
+  }}>
     <div className="row g-2 align-items-end">{!rider && <><div className="col-sm-5"><label className="form-label small mb-1">Feedback headline</label><input className="form-control form-control-sm" maxLength="100" value={value.headline || ''} onChange={(event) => onChange({ ...value, headline: event.target.value })} required /></div><div className="col-sm-4"><label className="form-label small mb-1">Comment (optional)</label><input className="form-control form-control-sm" maxLength="500" value={value.description || ''} onChange={(event) => onChange({ ...value, description: event.target.value })} /></div></>}
       <div className="col-sm-2"><label className="form-label small mb-1">{rider ? 'Rider rating' : 'Rating'}</label><select className="form-select form-select-sm" value={value.rating || ''} onChange={(event) => onChange({ ...value, rating: event.target.value })} required><option value="">1–5</option>{[5, 4, 3, 2, 1].map((rating) => <option key={rating} value={rating}>{rating}</option>)}</select></div><div className="col-sm-3"><button className="btn btn-sm btn-outline-primary" disabled={busy}>{rider ? 'Rate rider' : 'Submit feedback'}</button></div>
     </div>

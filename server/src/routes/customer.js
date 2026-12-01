@@ -72,7 +72,7 @@ function procedureResponse(response, result, messageSet, successMessage, success
 
 function validId(value) {
   const id = Number(value);
-  return Number.isSafeInteger(id) && id > 0 ? id : null;
+  return Number.isSafeInteger(id) && id > 0 && id <= 2147483647 ? id : null;
 }
 
 function validDateOnly(value) {
@@ -122,7 +122,7 @@ async function getOwnedSuborder(id, suborderId) {
 
 async function loadOrderParts(order) {
   const result = await executeQuery('SELECT * FROM dbo.h_OrderSubOrders(@orderId);', [numberParam('orderId', order.order_id)]);
-  const speedResult = await executeQuery('SELECT zone_id, avg_tracking_time FROM dbo.ZoneDeliveryPerformance;');
+  const speedResult = await executeQuery('SELECT zone_name, avg_tracking_time FROM dbo.ZoneDeliveryPerformance;');
   const averageMinutes = Number(speedResult.recordset.find((zone) => zone.zone_name === order.zone_name)?.avg_tracking_time || 0);
   const parts = result.recordset.map((part) => {
     let estimatedArrival = null;
@@ -130,7 +130,7 @@ async function loadOrderParts(order) {
       const startTime = part.status === 'Picked Up' ? part.picked_up_at : part.assigned_at;
       const elapsedMinutes = startTime ? Math.max(0, (Date.now() - new Date(startTime).getTime()) / 60000) : 0;
       const estimateMinutes = part.status === 'Picked Up'
-        ? averageMinutes
+        ? (averageMinutes > 0 ? averageMinutes : Number(part.expected_delivery_time || 0))
         : Math.max(Number(part.expected_delivery_time || 0), averageMinutes);
       estimatedArrival = new Date(Date.now() + Math.max(0, estimateMinutes - elapsedMinutes) * 60000).toISOString();
     }
@@ -484,7 +484,7 @@ async function makeCheckoutPreview(id, voucherId) {
     subtotal,
     deliveryFees,
     discount,
-    total: Math.max(0, subtotal + deliveryFees - discount),
+    total: subtotal + deliveryFees - discount,
     cards: cards.recordset,
     vouchers: vouchers.recordset,
   };
