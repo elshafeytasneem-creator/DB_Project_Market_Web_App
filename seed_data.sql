@@ -3,7 +3,7 @@
    Run this file once after EXEC createAllTables (all tables must be empty).
    ===================================================================================== */
 -- Replace XX with your team number, or select your database in the toolbar and delete this line.
-USE LocalDeliveryMarketplace_Team_XX;
+USE LocalDeliveryMarketplace_Team_10;
 GO
 SET NOCOUNT ON;
 GO

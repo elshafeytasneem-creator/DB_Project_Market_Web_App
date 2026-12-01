@@ -1,5 +1,10 @@
-import sql from 'mssql';
+import { createRequire } from 'node:module';
 import { getDatabaseConfig } from '../config/database.js';
+
+const require = createRequire(import.meta.url);
+const sql = (process.env.SQL_AUTH || 'sql').toLowerCase() === 'windows'
+  ? require('mssql/msnodesqlv8')
+  : require('mssql');
 
 let poolPromise;
 

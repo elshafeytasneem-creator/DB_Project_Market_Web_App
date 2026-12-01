@@ -1,5 +1,5 @@
 -- 4.1.a create database
-CREATE DATABASE LocalDeliveryMarketplace_Team_00;
+CREATE DATABASE LocalDeliveryMarketplace_Team_10;
 GO
 USE LocalDeliveryMarketplace_Team_00;
 GO

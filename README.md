@@ -13,7 +13,7 @@ React/Vite client and Express API for the Milestone 3 database application. The 
 1. Open `Database.sql` in SQL Server Management Studio (SSMS) and execute it. It creates `LocalDeliveryMarketplace_Team_00` and defines the Milestone 2 objects. If you use a different team database name, update the database name in this script before running it.
 2. In `seed_data.sql`, replace the placeholder `LocalDeliveryMarketplace_Team_XX` in its `USE` statement with the database name created in step 1. Execute the seed script once after the tables are created. The seed script requires empty tables; to reseed, use its documented reset steps first.
 3. Execute `team_helpers.sql` once after the seed script. If you used a different database name, update its `USE` statement first.
-4. Ensure the SQL Server instance accepts connections from the Node.js server and that the SQL login has access to the created database.
+4. Ensure the SQL Server instance accepts connections from the Node.js server and that the selected login has access to the created database. For LocalDB, the application can use Windows Authentication as described below.
 
 The application adds one helper function in `team_helpers.sql`. The supplied `ZoneDeliveryPerformance` view is all-time, while the Milestone 3 zone comparison takes a date range. The helper provides date-filtered delivery speed without modifying the supplied database objects.
 
@@ -21,12 +21,13 @@ The seed script documents a Super Admin login: username `mona.hassan`, password 
 
 ## Configure and run
 
-From the project root, copy `server/.env.example` to `server/.env` and set the connection values:
+From the project root, copy `server/.env.example` to `server/.env` and set the connection values. For a regular SQL Server instance using SQL authentication:
 
 ```dotenv
 PORT=3000
 SESSION_SECRET=replace_with_a_long_random_secret
 CLIENT_ORIGIN=http://localhost:5173
+SQL_AUTH=sql
 SQL_SERVER=localhost
 SQL_PORT=1433
 SQL_DATABASE=LocalDeliveryMarketplace_Team_00
@@ -36,7 +37,17 @@ SQL_ENCRYPT=false
 SQL_TRUST_SERVER_CERTIFICATE=true
 ```
 
-Use the SQL Server host/instance and credentials for your environment. Keep `server/.env` private; it is excluded from Git. Set a stable, long random `SESSION_SECRET` before deployment. Production mode requires this value and uses secure session cookies.
+For LocalDB, use Windows Authentication instead; no SQL username or password is needed:
+
+```dotenv
+SQL_AUTH=windows
+SQL_SERVER=(localdb)\MSSQLLocalDB
+SQL_DATABASE=LocalDeliveryMarketplace_Team_10
+SQL_ENCRYPT=false
+SQL_TRUST_SERVER_CERTIFICATE=true
+```
+
+Windows authentication uses the Windows account running the API and requires ODBC Driver 17 for SQL Server. Change `SQL_DATABASE` to the exact database name you created. The supplied `Database.sql` and `team_helpers.sql` currently target `LocalDeliveryMarketplace_Team_00`; if you run those scripts, set the value accordingly. Keep `server/.env` private; it is excluded from Git. Set a stable, long random `SESSION_SECRET` before deployment. Production mode requires this value and uses secure session cookies.
 
 Install dependencies and start the API and client in separate terminals:
 

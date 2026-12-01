@@ -1,6 +1,6 @@
 -- Run this file once after Database.sql and seed_data.sql.
 -- Update the database name below if a different team database was created.
-USE LocalDeliveryMarketplace_Team_00;
+USE LocalDeliveryMarketplace_Team_10;
 GO
 
 -- The supplied ZoneDeliveryPerformance view is all-time. Milestone 3 asks for

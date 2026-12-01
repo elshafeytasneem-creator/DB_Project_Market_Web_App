@@ -33,8 +33,9 @@ const sections = {
 };
 
 export default function DashboardPage() {
-  const { role, section } = useParams();
+  const { section } = useParams();
   const { user } = useAuth();
+  const { role } = user;
   const [serverCheck, setServerCheck] = useState('Checking server permissions…');
   const [forbidden, setForbidden] = useState(false);
   const superAdminPage = role === 'admin' && section === 'super-admin';
