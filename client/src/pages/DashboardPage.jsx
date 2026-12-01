@@ -5,6 +5,7 @@ import { useAuth } from '../auth/AuthContext.jsx';
 import CustomerWorkspace from './CustomerWorkspace.jsx';
 import PartnerWorkspace from './PartnerWorkspace.jsx';
 import RiderWorkspace from './RiderWorkspace.jsx';
+import AdminWorkspace from './AdminWorkspace.jsx';
 
 const sections = {
   customer: [
@@ -59,6 +60,7 @@ export default function DashboardPage() {
   if (role === 'customer') return <CustomerWorkspace section={section} />;
   if (role === 'partner') return <PartnerWorkspace section={section} />;
   if (role === 'rider') return <RiderWorkspace section={section} />;
+  if (role === 'admin') return <AdminWorkspace section={section} />;
 
   if (forbidden) return <div className="alert alert-warning" role="alert">{serverCheck}</div>;
   if (section === 'super-admin' && user.adminRole !== 'Super Admin') {

@@ -9,6 +9,7 @@ import dashboardRoutes from './routes/dashboard.js';
 import customerRoutes from './routes/customer.js';
 import partnerRoutes from './routes/partner.js';
 import riderRoutes from './routes/rider.js';
+import adminRoutes from './routes/admin.js';
 import { closePool } from './db/connection.js';
 
 const app = express();
@@ -38,6 +39,7 @@ app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/customer', customerRoutes);
 app.use('/api/partner', partnerRoutes);
 app.use('/api/rider', riderRoutes);
+app.use('/api/admin', adminRoutes);
 
 app.use((error, _request, response, _next) => {
   console.error('Unhandled API error:', error.message);
