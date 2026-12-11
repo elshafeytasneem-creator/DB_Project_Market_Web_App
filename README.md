@@ -9,15 +9,13 @@ The application uses **React, Vite, React Router, and Bootstrap** for the client
 - Node.js 20.19+ or 22.12+ (required by the installed Vite version)
 - SQL Server with permission to create a database and execute the supplied scripts
 - npm
+## Open Team_137 folder and work on it 
 
 ## Set up SQL Server
+ Execute the scripts using Visual Studio's SQL Server Object Explorer or SQL Server Management Studio (SSMS). For LocalDB, connect to `(localdb)\MSSQLLocalDB`.
 
-The official `MS3_Database_Solution.sql` and `seed_data.sql` are provided on CMS and are not included in this submission. Obtain both files from CMS before setup. Execute the scripts using Visual Studio's SQL Server Object Explorer or SQL Server Management Studio (SSMS). For LocalDB, connect to `(localdb)\MSSQLLocalDB`.
-
-1. Run the CMS `MS3_Database_Solution.sql` first. It creates `LocalDeliveryMarketplace_Team_00` and the database objects.
-2. Run the CMS `seed_data.sql` next, once the tables have been created. The seed script requires empty tables.
-3. Run this project's `Team_137.sql` last. It adds the date-filtered zone delivery performance helper.
-4. Ensure the SQL Server instance accepts connections from the Node.js server and that the selected login has access to the database.
+1. Run this project's `Team_137.sql` last. It adds the date-filtered zone delivery performance helper.
+2. Ensure the SQL Server instance accepts connections from the Node.js server and that the selected login has access to the database.
 
 The seeded Super Admin login is username `mona.hassan` and password `Pass@001`.
 
