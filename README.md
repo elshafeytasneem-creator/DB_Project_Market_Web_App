@@ -10,7 +10,8 @@ The application uses **React, Vite, React Router, and Bootstrap** for the client
 - SQL Server with permission to create a database and execute the supplied scripts
 - npm
 ## Open Team_137 folder and work on it 
-
+change the directory 2 times .
+(cd Team_137/Team_137) to open the project folder.
 ## Set up SQL Server
  Execute the scripts using Visual Studio's SQL Server Object Explorer or SQL Server Management Studio (SSMS). For LocalDB, connect to `(localdb)\MSSQLLocalDB`.
 
