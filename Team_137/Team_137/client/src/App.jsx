@@ -5,10 +5,12 @@ import ProtectedRoute from './components/ProtectedRoute.jsx';
 import AuthPage from './pages/AuthPage.jsx';
 import DashboardPage from './pages/DashboardPage.jsx';
 import StartPage from './pages/StartPage.jsx';
+import SoundControl from './components/SoundControl.jsx';
 
 function DashboardRoutes() {
   return (
     <AuthProvider>
+      <SoundControl />
       <Routes>
         <Route path="/" element={<StartPage />} />
         <Route path="/login/:role" element={<AuthPage />} />

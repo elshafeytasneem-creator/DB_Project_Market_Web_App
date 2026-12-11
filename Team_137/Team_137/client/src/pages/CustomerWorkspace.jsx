@@ -10,6 +10,7 @@ export default function CustomerWorkspace({ section }) {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [data, setData] = useState({});
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
@@ -60,7 +61,7 @@ export default function CustomerWorkspace({ section }) {
     }
   }, [section]);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => { load().finally(() => setLoading(false)); }, [load]);
 
   async function act(operation) {
     setBusy(true);
@@ -157,6 +158,8 @@ export default function CustomerWorkspace({ section }) {
     if (!window.confirm(`Cancel order #${order.order_id}? The remaining refundable amount is ${money(refund)}. This cannot be undone.`)) return;
     await act(() => apiRequest(`/api/customer/orders/${order.order_id}/cancel`, { method: 'POST' }));
   }
+
+  if (loading) return <div className="workspace-loading" role="status"><span className="spinner-border spinner-border-sm" aria-hidden="true" /> Loading your workspace...</div>;
 
   const alerts = <>
     {error && <div className="alert alert-danger" role="alert">{error}</div>}

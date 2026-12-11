@@ -23,7 +23,7 @@ test('Windows authentication supports LocalDB without SQL credentials or a TCP p
   const config = withEnvironment({
     SQL_AUTH: 'windows',
     SQL_SERVER: '(localdb)\\MSSQLLocalDB',
-    SQL_DATABASE: 'LocalDeliveryMarketplace_Team_10',
+    SQL_DATABASE: 'LocalDeliveryMarketplace_Team_00',
     SQL_PORT: undefined,
     SQL_USER: undefined,
     SQL_PASSWORD: undefined,
@@ -33,7 +33,7 @@ test('Windows authentication supports LocalDB without SQL credentials or a TCP p
 
   assert.equal(config.driver, 'msnodesqlv8');
   assert.match(config.connectionString, /Server=\(localdb\)\\MSSQLLocalDB/);
-  assert.match(config.connectionString, /Database=LocalDeliveryMarketplace_Team_10/);
+  assert.match(config.connectionString, /Database=LocalDeliveryMarketplace_Team_00/);
   assert.match(config.connectionString, /Trusted_Connection=Yes/);
   assert.equal('user' in config, false);
   assert.equal('password' in config, false);

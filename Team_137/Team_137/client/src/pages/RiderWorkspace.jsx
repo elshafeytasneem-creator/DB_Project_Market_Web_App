@@ -10,6 +10,7 @@ const dateText = (value) => value ? new Date(value).toLocaleString() : '—';
 
 export default function RiderWorkspace({ section }) {
   const [data, setData] = useState({});
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
@@ -33,7 +34,7 @@ export default function RiderWorkspace({ section }) {
     } catch (requestError) { setError(requestError.message); }
   }, [section, fromDate, toDate]);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => { load().finally(() => setLoading(false)); }, [load]);
 
   async function act(operation) {
     setBusy(true);
@@ -47,6 +48,8 @@ export default function RiderWorkspace({ section }) {
     } catch (requestError) { setError(requestError.message); return null; }
     finally { setBusy(false); }
   }
+
+  if (loading) return <div className="workspace-loading" role="status"><span className="spinner-border spinner-border-sm" aria-hidden="true" /> Loading your workspace...</div>;
 
   const alerts = <>
     {error && <div className="alert alert-danger" role="alert">{error}</div>}

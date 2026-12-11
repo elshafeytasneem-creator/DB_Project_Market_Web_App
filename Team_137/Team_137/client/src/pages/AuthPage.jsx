@@ -70,12 +70,18 @@ export default function AuthPage({ registering = false }) {
   }
 
   return (
-    <main className="container py-5">
-      <div className="row justify-content-center">
-        <div className="col-md-8 col-lg-6">
-          <Link to="/" className="link-secondary">← Back to start</Link>
-          <div className="card shadow-sm mt-3">
+    <main className={'auth-page auth-page--' + role}>
+      <div className="auth-layout">
+        <aside className="auth-intro">
+          <Link to="/" className="brand"><span className="brand-mark">✳</span><span>local<span className="brand-dot">.</span></span></Link>
+          <div><span className="section-kicker">YOUR NEIGHBORHOOD, CONNECTED</span><h2>A little closer.<br /><em>A lot more local.</em></h2><p>Good things happen when a community comes together. Welcome to yours.</p></div>
+          <span className="auth-side-note">LOCAL DELIVERY MARKETPLACE &nbsp; ✳</span>
+        </aside>
+        <div className="auth-form-wrap">
+          <Link to="/" className="auth-back">← Back to the marketplace</Link>
+          <div className="card auth-card mt-3">
             <div className="card-body p-4">
+              <p className="section-kicker mb-3">{label.toUpperCase()} ACCESS</p>
               <h1 className="h3 mb-1">{registering ? `${label} registration` : `${label} login`}</h1>
               <p className="text-secondary mb-4">{registering ? 'Create your account to get started.' : 'Enter your account credentials.'}</p>
               {error && <div className="alert alert-danger" role="alert">{error}</div>}
